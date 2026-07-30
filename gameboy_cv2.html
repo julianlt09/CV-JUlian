@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Julián Lema Tamayo — CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --shell: #d6d3c4;
+    --shell-dark: #b4b1a2;
+    --shell-shadow: #8f8c7f;
+    --screen-bg: #9bbc0f;
+    --screen-bg-dark: #8bac0f;
+    --screen-ink: #0f380f;
+    --screen-ink-mid: #306230;
+    --accent-red: #a8324a;
+    --accent-red-dark: #7a1f34;
+    --btn-dark: #3b3b42;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    font-family: 'VT323', monospace;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 10px;
+    image-rendering: pixelated;
+  }
+
+  #scene {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100vw;
+    height: 100vh;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+  }
+
+  .gameboy {
+    position: relative;
+    width: 380px;
+    max-width: 92vw;
+    background: linear-gradient(155deg, var(--shell), var(--shell-dark));
+    border-radius: 22px 22px 60px 22px;
+    padding: 22px 22px 30px;
+    box-shadow:
+      0 0 0 2px var(--shell-shadow),
+      0 20px 40px rgba(0,0,0,0.55),
+      inset 0 2px 3px rgba(255,255,255,0.4);
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 6px 14px;
+  }
+  .brand-row .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #7fd4ff, #1f5f8f);
+    box-shadow: 0 0 6px rgba(120,200,255,0.9);
+  }
+  .brand-row .logo {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    color: var(--accent-red-dark);
+    letter-spacing: 0.5px;
+  }
+  .brand-row .logo span { color: #3a5fa0; }
+
+
+  .bezel {
+    background: linear-gradient(160deg, #706d61, #4c493f);
+    border-radius: 10px 10px 30px 10px;
+    padding: 18px 16px 22px;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.6);
+  }
+
+  .screen {
+    position: relative;
+    background: var(--screen-bg);
+    border-radius: 3px;
+    height: 250px;
+    padding: 10px 12px;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 3px var(--screen-ink-mid), inset 0 0 20px rgba(15,56,15,0.4);
+    color: var(--screen-ink);
+  }
+  .screen::after{
+    content:"";
+    position:absolute; inset:0;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(15,56,15,0.08) 0px,
+      rgba(15,56,15,0.08) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    pointer-events:none;
+  }
+
+  .screen-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    line-height: 1.6;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    color: var(--screen-ink);
+  }
+
+  .menu-list { font-size: 20px; line-height: 1.35; }
+  .menu-list .item {
+    display: flex; align-items: baseline; gap: 6px;
+    padding: 1px 0;
+  }
+  .menu-list .cursor { width: 14px; font-family: 'Press Start 2P'; font-size: 9px; }
+  .menu-list .item.active { font-weight: bold; }
+
+  .detail-view { font-size: 18px; line-height: 1.32; }
+  .detail-header {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    margin-bottom: 8px;
+    border-bottom: 2px solid var(--screen-ink);
+    padding-bottom: 6px;
+  }
+  .detail-body { white-space: pre-line; }
+  .bullet-line::before { content: "▸ "; }
+  .blink { animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .footer-hint {
+    position: absolute;
+    bottom: 6px; left: 12px; right: 12px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    color: var(--screen-ink-mid);
+    display: flex; justify-content: space-between;
+  }
+
+  
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 26px 8px 6px;
+  }
+
+  .dpad {
+    position: relative;
+    width: 96px;
+    height: 96px;
+  }
+  .dpad button {
+    position: absolute;
+    background: linear-gradient(160deg, #4a4a52, #26262c);
+    border: none;
+    box-shadow: 0 3px 0 #16161a, inset 0 1px 1px rgba(255,255,255,0.15);
+    cursor: pointer;
+    color: #cfcfd6;
+    font-size: 12px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .dpad button:active { box-shadow: 0 1px 0 #16161a; transform: translateY(2px); }
+  .dpad .up    { top: 0; left: 32px; width: 32px; height: 32px; border-radius: 6px 6px 0 0; }
+  .dpad .down  { bottom: 0; left: 32px; width: 32px; height: 32px; border-radius: 0 0 6px 6px; }
+  .dpad .left  { left: 0; top: 32px; width: 32px; height: 32px; border-radius: 6px 0 0 6px; }
+  .dpad .right { right: 0; top: 32px; width: 32px; height: 32px; border-radius: 0 6px 6px 0; }
+
+  .ab-buttons {
+    display: flex;
+    gap: 14px;
+    transform: rotate(-18deg);
+    margin-top: -20px;
+  }
+  .ab-buttons button {
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    border: none;
+    background: radial-gradient(circle at 35% 30%, #c05070, var(--accent-red) 55%, var(--accent-red-dark));
+    box-shadow: 0 4px 0 #5c1526, inset 0 1px 2px rgba(255,255,255,0.4);
+    color: #3a0d18;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .ab-buttons button:active { box-shadow: 0 1px 0 #5c1526; transform: translateY(3px); }
+  .ab-buttons .b-btn { margin-top: 18px; }
+
+  .start-select {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 18px;
+    transform: rotate(-18deg);
+  }
+  .start-select button {
+    width: 46px; height: 14px;
+    border-radius: 8px;
+    border: none;
+    background: linear-gradient(180deg, #6a6a75, #45454f);
+    box-shadow: 0 2px 0 #2a2a30;
+    cursor: pointer;
+  }
+  .start-select button:active { box-shadow: 0 0 0 #2a2a30; transform: translateY(2px); }
+  .start-select .label {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 6px;
+    color: #55524a;
+    text-align: center;
+    margin-top: 3px;
+  }
+
+  .speaker {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    transform: rotate(-18deg);
+    margin-left: 10px;
+  }
+  .speaker div {
+    width: 26px; height: 4px;
+    background: var(--shell-shadow);
+    border-radius: 2px;
+  }
+
+  .bottom-row {
+    display:flex; align-items:flex-end; justify-content: space-between;
+  }
+
+  .credit {
+    text-align:center;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    color: #55524a;
+    margin-top: 16px;
+    letter-spacing: 0.5px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .blink { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="scene"></canvas>
+
+<div class="gameboy">
+  <div class="brand-row">
+    <div class="dot"></div>
+    <div class="logo">DEV<span>BOY</span></div>
+  </div>
+
+  <div class="bezel">
+    <div class="screen" id="screen">
+      <!-- content injected by JS -->
+      <div class="footer-hint">
+        <span id="hintLeft">↕ NAVEGAR</span>
+        <span id="hintRight">A: VER · B: VOLVER</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="dpad">
+      <button class="up" data-dir="up">▲</button>
+      <button class="left" data-dir="left">◀</button>
+      <button class="right" data-dir="right">▶</button>
+      <button class="down" data-dir="down">▼</button>
+    </div>
+
+    <div style="display:flex; align-items:center;">
+      <div class="ab-buttons">
+        <button class="b-btn" id="btnB">B</button>
+        <button class="a-btn" id="btnA">A</button>
+      </div>
+      <div class="speaker">
+        <div></div><div></div><div></div><div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="start-select">
+    <div>
+      <button id="btnSelect"></button>
+      <div class="label">SELECT</div>
+    </div>
+    <div>
+      <button id="btnStart"></button>
+      <div class="label">START</div>
+    </div>
+  </div>
+
+  <div class="credit">JULIÁN LEMA TAMAYO · CV.ROM</div>
+</div>
+
+<script>
+const data = [
+  {
+    key: "PERFIL",
+    title: "PERFIL PROFESIONAL",
+    body: "Estudiante de Ingeniería de\nSistemas, enfoque en\nmaquetación web y front-end.\n\nExperiencia práctica con HTML,\nCSS y JavaScript, incluyendo\nconsumo de APIs externas.\n\nHe explorado también React,\nNode.js, Java y MySQL.\n\nMotivado por aportar a\nproyectos web reales."
+  },
+  {
+    key: "FORMACION",
+    title: "FORMACIÓN ACADÉMICA",
+    body: "Ingeniería de Sistemas\n(en curso)\n\nDigitalHouse\nMedellín, Colombia"
+  },
+  {
+    key: "HABILIDADES",
+    title: "HABILIDADES TÉCNICAS",
+    body: "• HTML5 y CSS3 (responsive)\n• JavaScript (DOM, APIs)\n• Git y GitHub\n• Python (fundamentos)\n\nExploradas (nivel inicial):\n• React\n• Node.js\n• Java\n• MySQL"
+  },
+  {
+    key: "PROYECTOS",
+    title: "PROYECTOS",
+    body: "Buscador de Películas\n(Proyecto personal)\n• App que busca títulos y\n  muestra reseñas.\n• Consumo de API externa\n  en tiempo real.\n• HTML, CSS y JavaScript.\n\nPrácticas académicas de\nmaquetación web durante\nla formación."
+  },
+  {
+    key: "IDIOMAS",
+    title: "IDIOMAS",
+    body: "Español — Nativo"
+  },
+  {
+    key: "CONTACTO",
+    title: "CONTACTO",
+    body: "Medellín, Antioquia, Colombia\n\njuanandreslt@gmail.com\n\n+57 314 852 0798\n\ngithub.com/julianlt09"
+  }
+];
+
+const screen = document.getElementById("screen");
+const hintLeft = document.getElementById("hintLeft");
+const hintRight = document.getElementById("hintRight");
+
+let cursor = 0;
+let mode = "menu"; // menu | detail
+
+function renderMenu(){
+  mode = "menu";
+  hintLeft.textContent = "↕ NAVEGAR";
+  hintRight.textContent = "A: VER";
+  const rows = data.map((d, i) => {
+    const active = i === cursor;
+    return `<div class="item ${active ? 'active' : ''}">
+      <span class="cursor">${active ? '▶' : ''}</span><span>${d.key}</span>
+    </div>`;
+  }).join("");
+  screen.innerHTML = `
+    <div class="screen-title"><span>JULIÁN LEMA T.</span><span class="blink">●</span></div>
+    <div class="menu-list">${rows}</div>
+    <div class="footer-hint">
+      <span id="hintLeft">↕ NAVEGAR</span>
+      <span id="hintRight">A: VER</span>
+    </div>
+  `;
+}
+
+function renderDetail(){
+  mode = "detail";
+  const d = data[cursor];
+  screen.innerHTML = `
+    <div class="detail-header">${d.title}</div>
+    <div class="detail-view detail-body">${d.body}</div>
+    <div class="footer-hint">
+      <span>${cursor+1}/${data.length}</span>
+      <span>B: VOLVER</span>
+    </div>
+  `;
+}
+
+function move(dir){
+  if (mode !== "menu") return;
+  if (dir === "up") cursor = (cursor - 1 + data.length) % data.length;
+  if (dir === "down") cursor = (cursor + 1) % data.length;
+  renderMenu();
+}
+
+document.querySelectorAll(".dpad button").forEach(btn => {
+  btn.addEventListener("click", () => move(btn.dataset.dir));
+});
+
+document.getElementById("btnA").addEventListener("click", () => {
+  if (mode === "menu") renderDetail();
+});
+document.getElementById("btnB").addEventListener("click", () => {
+  if (mode === "detail") renderMenu();
+});
+document.getElementById("btnStart").addEventListener("click", () => {
+  cursor = 0; renderMenu();
+});
+document.getElementById("btnSelect").addEventListener("click", () => {
+  if (mode === "menu") renderDetail(); else renderMenu();
+});
+
+window.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowUp") move("up");
+  if (e.key === "ArrowDown") move("down");
+  if (e.key === "Enter" || e.key === "a" || e.key === "A") {
+    if (mode === "menu") renderDetail();
+  }
+  if (e.key === "Escape" || e.key === "b" || e.key === "B") {
+    if (mode === "detail") renderMenu();
+  }
+});
+
+renderMenu();
+
+/* ---------- PIXEL ART BACKGROUND ---------- */
+(function () {
+  const canvas = document.getElementById("scene");
+  const ctx = canvas.getContext("2d");
+  ctx.imageSmoothingEnabled = false;
+
+  // seeded pseudo-random so the scene is stable across redraws/resizes
+  function mulberry32(seed) {
+    return function () {
+      seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const rand = mulberry32(1337);
+
+  const PALETTE = {
+    skyTop: "#5fb2e0",
+    skyMid: "#8fd0e8",
+    skyLow: "#cdeecb",
+    sun: "#ffe9a0",
+    sunCore: "#fff3c2",
+    cloud: "#ffffff",
+    cloudShade: "#d8ecf2",
+    mtnFar: "#7fa9c9",
+    mtnFarShade: "#6690b0",
+    mtnNear: "#5f8f56",
+    mtnNearShade: "#4d7a46",
+    hill: "#6fae4f",
+    hillShade: "#5b9640",
+    grass: "#7fc25a",
+    grassDark: "#6bab48",
+    grassSpeck: "#95d16c",
+    dirt: "#d8bd85",
+    dirtShade: "#c2a468",
+    dirtSpeck: "#a88d55",
+    trunk: "#7a5233",
+    trunkShade: "#5e3e26",
+    leaf1: "#3f7d32",
+    leaf2: "#4d9440",
+    leaf3: "#5fae4f",
+    bush: "#4d9440",
+  };
+
+  function px(x, y, w, h, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+  }
+
+
+  function ditherBand(x, y, w, h, colorA, colorB, ratioTop, ratioBottom) {
+    const rows = Math.max(1, Math.round(h));
+    for (let r = 0; r < rows; r++) {
+      const t = r / rows;
+      const ratio = ratioTop + (ratioBottom - ratioTop) * t;
+      for (let c = 0; c < w; c++) {
+        const ditherOn = ((c + (r % 2 === 0 ? 0 : 1)) % 2 === 0);
+        const useB = ditherOn ? rand() < ratio : rand() < ratio;
+        px(x + c, y + r, 1, 1, useB ? colorB : colorA);
+      }
+    }
+  }
+
+  function drawSky(W, H, groundY) {
+    const bandH = groundY;
+    px(0, 0, W, bandH, PALETTE.skyTop);
+
+    const steps = 10;
+    for (let i = 0; i < steps; i++) {
+      const y = (bandH / steps) * i;
+      const h = bandH / steps;
+      const t = i / (steps - 1);
+      const col = lerpColor(PALETTE.skyTop, PALETTE.skyLow, t);
+      px(0, y, W, h + 1, col);
+    }
+  }
+
+  function lerpColor(c1, c2, t) {
+    const a = hexToRgb(c1), b = hexToRgb(c2);
+    const r = Math.round(a.r + (b.r - a.r) * t);
+    const g = Math.round(a.g + (b.g - a.g) * t);
+    const bl = Math.round(a.b + (b.b - a.b) * t);
+    return `rgb(${r},${g},${bl})`;
+  }
+  function hexToRgb(hex) {
+    const v = parseInt(hex.slice(1), 16);
+    return { r: (v >> 16) & 255, g: (v >> 8) & 255, b: v & 255 };
+  }
+
+  function drawSun(cx, cy, r) {
+    // pixel circle
+    for (let x = -r; x <= r; x++) {
+      for (let y = -r; y <= r; y++) {
+        if (x * x + y * y <= r * r) {
+          const core = x * x + y * y <= (r * 0.55) * (r * 0.55);
+          px(cx + x, cy + y, 1, 1, core ? PALETTE.sunCore : PALETTE.sun);
+        }
+      }
+    }
+
+    ctx.strokeStyle = PALETTE.sun;
+    const rays = 8;
+    for (let i = 0; i < rays; i++) {
+      const ang = (i / rays) * Math.PI * 2;
+      const x1 = cx + Math.cos(ang) * (r + 3);
+      const y1 = cy + Math.sin(ang) * (r + 3);
+      const x2 = cx + Math.cos(ang) * (r + 7);
+      const y2 = cy + Math.sin(ang) * (r + 7);
+      ctx.beginPath();
+      ctx.moveTo(Math.round(x1), Math.round(y1));
+      ctx.lineTo(Math.round(x2), Math.round(y2));
+      ctx.stroke();
+    }
+  }
+
+  function drawCloud(x, y, scale) {
+    const blocks = [
+      [0, 4, 10, 3], [2, 2, 8, 2], [5, 1, 6, 2],
+      [-2, 5, 4, 2], [10, 5, 5, 2],
+    ];
+    blocks.forEach(([bx, by, bw, bh]) => {
+      px(x + bx * scale, y + by * scale, bw * scale, bh * scale, PALETTE.cloud);
+    });
+    // shadow underside
+    px(x - 1, y + 7 * scale, 16 * scale, 1 * scale, PALETTE.cloudShade);
+  }
+
+  function jaggedRidge(baseY, W, amplitude, segments, seedOffset) {
+    const pts = [];
+    const step = W / segments;
+    for (let i = 0; i <= segments; i++) {
+      const n = (Math.sin(i * 1.7 + seedOffset) + Math.sin(i * 0.6 + seedOffset * 2)) / 2;
+      pts.push({ x: i * step, y: baseY - amplitude * (0.4 + 0.6 * Math.abs(n)) });
+    }
+    return pts;
+  }
+
+  function drawMountainRange(baseY, W, amplitude, segments, colorFill, colorShade, seedOffset) {
+    const pts = jaggedRidge(baseY, W, amplitude, segments, seedOffset);
+    ctx.fillStyle = colorFill;
+    ctx.beginPath();
+    ctx.moveTo(0, baseY);
+    pts.forEach((p) => ctx.lineTo(p.x, p.y));
+    ctx.lineTo(W, baseY);
+    ctx.closePath();
+    ctx.fill();
+
+    pts.forEach((p) => {
+      if (p.y < baseY - amplitude * 0.6) {
+        px(p.x - 1, p.y, 3, 2, colorShade);
+      }
+    });
+  }
+
+  function drawTree(x, groundY, scale) {
+    const s = scale;
+  
+    ctx.fillStyle = "rgba(0,0,0,0.15)";
+    ctx.beginPath();
+    ctx.ellipse(x, groundY, 9 * s, 2.5 * s, 0, 0, Math.PI * 2);
+    ctx.fill();
+  
+    px(x - 1.5 * s, groundY - 10 * s, 3 * s, 10 * s, PALETTE.trunk);
+    px(x - 1.5 * s, groundY - 10 * s, 1 * s, 10 * s, PALETTE.trunkShade);
+
+    const canopy = [
+      [-7, -26, 14, 6, PALETTE.leaf1],
+      [-9, -21, 18, 6, PALETTE.leaf2],
+      [-6, -16, 12, 6, PALETTE.leaf1],
+      [-4, -30, 10, 5, PALETTE.leaf3],
+      [-8, -24, 4, 4, PALETTE.leaf3],
+      [3, -19, 4, 4, PALETTE.leaf3],
+    ];
+    canopy.forEach(([dx, dy, w, h, col]) => {
+      px(x + dx * s, groundY + dy * s, w * s, h * s, col);
+    });
+  }
+
+  function drawBush(x, groundY, scale) {
+    const s = scale;
+    const blocks = [
+      [-6, -4, 12, 4, PALETTE.leaf1],
+      [-8, -2, 16, 3, PALETTE.leaf2],
+      [-4, -6, 8, 3, PALETTE.leaf3],
+    ];
+    blocks.forEach(([dx, dy, w, h, col]) => {
+      px(x + dx * s, groundY + dy * s, w * s, h * s, col);
+    });
+  }
+
+  function grassSpecks(x0, y0, w, h, density) {
+    const count = Math.floor(w * h * density);
+    for (let i = 0; i < count; i++) {
+      const x = x0 + rand() * w;
+      const y = y0 + rand() * h;
+      px(x, y, 1, 1, rand() < 0.5 ? PALETTE.grassSpeck : PALETTE.grassDark);
+    }
+  }
+
+  function drawPath(W, groundY, H) {
+    const topW = W * 0.06, botW = W * 0.22;
+    const cx = W / 2;
+    ctx.fillStyle = PALETTE.dirt;
+    ctx.beginPath();
+    ctx.moveTo(cx - topW, groundY);
+    ctx.lineTo(cx + topW, groundY);
+    ctx.lineTo(cx + botW, H);
+    ctx.lineTo(cx - botW, H);
+    ctx.closePath();
+    ctx.fill();
+   
+    for (let i = 0; i < 140; i++) {
+      const t = rand();
+      const y = groundY + t * (H - groundY);
+      const halfW = topW + (botW - topW) * t;
+      const x = cx - halfW + rand() * halfW * 2;
+      px(x, y, 1, 1, rand() < 0.5 ? PALETTE.dirtShade : PALETTE.dirtSpeck);
+    }
+  }
+
+  function render() {
+    const dpr = 1; 
+    const W = 220;
+    const H = Math.round(W / (window.innerWidth / window.innerHeight));
+    canvas.width = W;
+    canvas.height = H;
+
+    const groundY = Math.round(H * 0.62);
+
+    drawSky(W, H, groundY);
+    drawSun(W * 0.8, H * 0.16, 10);
+    drawCloud(W * 0.12, H * 0.14, 1.1);
+    drawCloud(W * 0.55, H * 0.22, 0.9);
+
+  
+    drawMountainRange(groundY - H * 0.04, W, H * 0.22, 10, PALETTE.mtnFar, PALETTE.mtnFarShade, 1.3);
+    // nearer, darker range
+    drawMountainRange(groundY + H * 0.01, W, H * 0.15, 8, PALETTE.mtnNear, PALETTE.mtnNearShade, 4.1);
+
+
+    px(0, groundY, W, H - groundY, PALETTE.grass);
+  
+    drawMountainRange(groundY + H * 0.015, W, H * 0.02, 16, PALETTE.hillShade, PALETTE.hillShade, 7.7);
+    grassSpecks(0, groundY, W, H - groundY, 0.05);
+
+    drawPath(W, groundY + H * 0.01, H);
+
+  
+    const treeXs = [0.05, 0.16, 0.30, 0.70, 0.84, 0.94];
+    treeXs.forEach((fx, i) => {
+      const gy = groundY + H * (0.03 + (i % 2) * 0.02);
+      drawTree(W * fx, gy, 0.9 + rand() * 0.4);
+    });
+    const bushXs = [0.24, 0.42, 0.6, 0.78];
+    bushXs.forEach((fx) => {
+      drawBush(W * fx, groundY + H * 0.06, 1 + rand() * 0.3);
+    });
+  }
+
+  render();
+  let resizeTimer;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(render, 150);
+  });
+})();
+</script>
+
+</body>
+</html>
